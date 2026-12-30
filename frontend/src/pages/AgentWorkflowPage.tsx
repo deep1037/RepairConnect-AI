@@ -3,14 +3,14 @@ import { api } from '../lib/api'
 import { ErrorBanner, LoadingState, PageHeader, StatusBadge } from '../components/UI'
 
 const NODE_POS: Record<string, { x: number; y: number }> = {
-  customer_calling_agent: { x: 40, y: 120 },
-  intent_classification_agent: { x: 240, y: 120 },
+  customer_calling_agent: { x: 20, y: 120 },
+  intent_classification_agent: { x: 230, y: 120 },
   bilingual_extraction_agent: { x: 440, y: 120 },
-  rag_knowledge_agent: { x: 640, y: 30 },
-  risk_assessment_agent: { x: 640, y: 205 },
-  technician_scheduling_agent: { x: 860, y: 110 },
-  human_escalation_agent: { x: 860, y: 250 },
-  conversation_summary_agent: { x: 1080, y: 180 },
+  rag_knowledge_agent: { x: 650, y: 24 },
+  risk_assessment_agent: { x: 650, y: 196 },
+  technician_scheduling_agent: { x: 870, y: 100 },
+  human_escalation_agent: { x: 870, y: 240 },
+  conversation_summary_agent: { x: 1090, y: 168 },
 }
 
 export function AgentWorkflowPage() {
@@ -49,7 +49,7 @@ export function AgentWorkflowPage() {
 
       {/* Interactive SVG Graph */}
       <div className="rc-card p-4 overflow-x-auto">
-        <svg viewBox="0 0 1280 340" className="w-full min-w-[920px] h-auto">
+        <svg viewBox="0 0 1290 365" className="w-full min-w-[920px] h-auto">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
@@ -63,16 +63,27 @@ export function AgentWorkflowPage() {
             const p1 = NODE_POS[e.from]
             const p2 = NODE_POS[e.to]
             if (!p1 || !p2) return null
-            const active = activeNames.has(e.from) && activeNames.has(e.to)
+            const active = activeNames.has(e.from) && activeNames.has(e.to) && !(e.from === 'customer_calling_agent' && e.to === 'conversation_summary_agent')
+            if (e.from === 'customer_calling_agent' && e.to === 'conversation_summary_agent') {
+              const d = `M ${p1.x + 88} ${p1.y + 64} L ${p1.x + 88} 342 L ${p2.x + 88} 342 L ${p2.x + 88} ${p2.y + 64}`
+              return (
+                <g key={idx}>
+                  <path d={d} fill="none" stroke="#94a3b8" strokeWidth={1.3} strokeDasharray="4 4" markerEnd="url(#arrow)" />
+                  <text x="645" y="335" textAnchor="middle" fontSize="9.5" fill="var(--ink-faint)">
+                    DND blocked bypass (skips AI &amp; scheduling)
+                  </text>
+                </g>
+              )
+            }
             return (
               <line
                 key={idx}
-                x1={p1.x + 150}
+                x1={p1.x + 176}
                 y1={p1.y + 32}
                 x2={p2.x}
                 y2={p2.y + 32}
                 stroke={active ? '#0d9488' : '#94a3b8'}
-                strokeWidth={active ? 2.8 : 1.4}
+                strokeWidth={active ? 2.6 : 1.4}
                 strokeDasharray={active ? undefined : '4 4'}
                 markerEnd={active ? 'url(#arrow-active)' : 'url(#arrow)'}
               />
@@ -85,7 +96,7 @@ export function AgentWorkflowPage() {
             return (
               <g key={n.id} transform={`translate(${pos.x}, ${pos.y})`}>
                 <rect
-                  width="156"
+                  width="176"
                   height="64"
                   rx="10"
                   fill={isActive ? 'rgba(13, 148, 136, 0.14)' : 'var(--surface)'}
@@ -93,10 +104,10 @@ export function AgentWorkflowPage() {
                   strokeWidth={isActive ? 2 : 1.2}
                 />
                 <text x="12" y="25" fontSize="11" fontWeight="700" fill="var(--ink)">
-                  {n.label}
+                  {n.label.slice(0, 22)}
                 </text>
-                <text x="12" y="44" fontSize="9.5" fill="var(--ink-faint)">
-                  {n.role.slice(0, 26)}
+                <text x="12" y="44" fontSize="9.2" fill="var(--ink-faint)">
+                  {n.role.slice(0, 25)}
                 </text>
               </g>
             )
