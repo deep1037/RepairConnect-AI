@@ -1,0 +1,58 @@
+{
+  "langsmith": {
+    "enabled": false,
+    "mode": "local_only",
+    "project": "repairconnect-ai-2",
+    "reason": "LANGSMITH_API_KEY not configured; traces stored locally and in MongoDB."
+  },
+  "successful_trace": {
+    "trace_id": "tr_de1e3ee06cca45de",
+    "name": "repairconnect_call:dnd",
+    "run_type": "chain",
+    "project": "repairconnect-ai-2",
+    "status": "success",
+    "latency_ms": 0.22,
+    "inputs": {
+      "visit_code": "EVAL-8",
+      "dtmf_key": null,
+      "user_message": "Do not call me again"
+    },
+    "outputs": {
+      "intent": "dnd",
+      "final_reply": "Understood. We have marked your profile as Do-Not-Call (DND) and will not contact you again. Your preference has been saved.",
+      "routed_to_human": false,
+      "human_ticket_code": null,
+      "one_line_reason": "Customer marked DND; future outbound contact suppressed."
+    },
+    "error": null,
+    "tags": [
+      "langgraph",
+      "dnd",
+      "en"
+    ],
+    "langsmith_synced": false,
+    "langsmith_url": null,
+    "timestamp": "2026-12-30T09:35:28.130795+00:00"
+  },
+  "failed_trace": {
+    "trace_id": "tr_54ddc84e679b491f",
+    "name": "eval_intentional_failure_demo:invalid_slot_format",
+    "run_type": "chain",
+    "project": "repairconnect-ai-2",
+    "status": "error",
+    "latency_ms": 1.2,
+    "inputs": {
+      "user_message": "Book me at 25:99 PM",
+      "visit_code": "EVAL-FAIL-DEMO"
+    },
+    "outputs": {},
+    "error": "ValidationError: Requested hour '25:99' is outside valid IST operating window (08:00-20:00).",
+    "tags": [
+      "eval",
+      "intentional-failure-demo"
+    ],
+    "langsmith_synced": false,
+    "langsmith_url": null,
+    "timestamp": "2026-12-30T09:35:28.146999+00:00"
+  }
+}
