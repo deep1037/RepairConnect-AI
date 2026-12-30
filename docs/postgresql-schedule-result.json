@@ -1,0 +1,102 @@
+[
+  {
+    "technician": "Aarav",
+    "technician_id": "T01",
+    "slot": "09:00",
+    "visit_id": "B01",
+    "customer": "Ananya",
+    "appliance": "Refrigerator",
+    "status": "pending",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Aarav",
+    "technician_id": "T01",
+    "slot": "11:00",
+    "visit_id": "B04",
+    "customer": "Vikram",
+    "appliance": "Microwave",
+    "status": "human_review",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Aarav",
+    "technician_id": "T01",
+    "slot": "14:00",
+    "visit_id": "B07",
+    "customer": "Kavya",
+    "appliance": "Water purifier",
+    "status": "human_review",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Aarav",
+    "technician_id": "T01",
+    "slot": "16:00",
+    "visit_id": "B10",
+    "customer": "Dev",
+    "appliance": "Dishwasher",
+    "status": "confirmed",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Meera",
+    "technician_id": "T02",
+    "slot": "09:00",
+    "visit_id": "B02",
+    "customer": "Rohan",
+    "appliance": "Washing machine",
+    "status": "pending",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Meera",
+    "technician_id": "T02",
+    "slot": "11:00",
+    "visit_id": "B05",
+    "customer": "Nisha",
+    "appliance": "Refrigerator",
+    "status": "human_review",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Meera",
+    "technician_id": "T02",
+    "slot": "14:00",
+    "visit_id": "B08",
+    "customer": "Aditya",
+    "appliance": "Air conditioner",
+    "status": "pending",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Kabir",
+    "technician_id": "T03",
+    "slot": "09:00",
+    "visit_id": "V-W01",
+    "customer": "Tara",
+    "appliance": "Refrigerator",
+    "status": "waitlist_assigned",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Kabir",
+    "technician_id": "T03",
+    "slot": "11:00",
+    "visit_id": "B06",
+    "customer": "Arjun",
+    "appliance": "Oven",
+    "status": "human_review",
+    "service_day": "2026-12-30"
+  },
+  {
+    "technician": "Kabir",
+    "technician_id": "T03",
+    "slot": "14:00",
+    "visit_id": "B09",
+    "customer": "Sana",
+    "appliance": "Washing machine",
+    "status": "pending",
+    "service_day": "2026-12-30"
+  }
+]

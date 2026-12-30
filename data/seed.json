@@ -1,0 +1,21 @@
+{
+  "technicians": [{"id":"T01","name":"Aarav"},{"id":"T02","name":"Meera"},{"id":"T03","name":"Kabir"}],
+  "bookings": [
+    ["B01","Ananya","en","Refrigerator","T01","09:00"],
+    ["B02","Rohan","hi","Washing machine","T02","09:00"],
+    ["B03","Ishita","en","Air conditioner","T03","09:00"],
+    ["B04","Vikram","hi","Microwave","T01","11:00"],
+    ["B05","Nisha","en","Refrigerator","T02","11:00"],
+    ["B06","Arjun","en","Oven","T03","11:00"],
+    ["B07","Kavya","hi","Water purifier","T01","14:00"],
+    ["B08","Aditya","en","Air conditioner","T02","14:00"],
+    ["B09","Sana","hi","Washing machine","T03","14:00"],
+    ["B10","Dev","en","Dishwasher","T01","16:00"]
+  ],
+  "waiting": [
+    ["W01","Tara","en","Refrigerator","09:00"],
+    ["W02","Neel","hi","Air conditioner","09:00"],
+    ["W03","Diya","en","Microwave","11:00"],
+    ["W04","Manav","hi","Washing machine","14:00"]
+  ]
+}

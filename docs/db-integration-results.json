@@ -1,0 +1,51 @@
+{
+  "postgres_version": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+  "mongodb_version": "7.0.28",
+  "results": [
+    {
+      "case": "01 \u00b7 Wrong key",
+      "outcome": "invalid_key",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "02 \u00b7 No answer",
+      "outcome": "no_answer",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "03 \u00b7 Customer changes mind",
+      "outcome": "cancelled",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "04 \u00b7 Unclear time",
+      "outcome": "unclear_details",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "05 \u00b7 Full slot",
+      "outcome": "slot_full",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "06 \u00b7 Burning smell",
+      "outcome": "urgent_handoff",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "07 \u00b7 Unknown price",
+      "outcome": "unknown_faq",
+      "mongo_delivery": "MongoDB synced"
+    },
+    {
+      "case": "08 \u00b7 Contact opt-out",
+      "outcome": "do_not_call",
+      "mongo_delivery": "MongoDB synced"
+    }
+  ],
+  "success_confirmation": "confirmed",
+  "saved_mongo_documents": 9,
+  "human_handoff_query_count": 5,
+  "outbox_pending": 0,
+  "duplicate_booking_rejected": true
+}

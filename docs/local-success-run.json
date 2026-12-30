@@ -1,0 +1,61 @@
+{
+  "run_id": "d09dbd35-1dbb-4406-8058-560ae95dadde",
+  "key": "1",
+  "reply": "Dishwasher not working; landmark: Green Park; slot 4 PM",
+  "intent": "confirm",
+  "details": {
+    "language": "en",
+    "problem": "Dishwasher not working",
+    "landmark": "Green Park",
+    "preferred_slot": "16:00",
+    "intent": "continue",
+    "urgent": false,
+    "question": null
+  },
+  "events": [
+    {
+      "node": "calling_agent",
+      "message": "Recorded confirm."
+    },
+    {
+      "node": "detail_agent",
+      "message": "Validated structured JSON."
+    },
+    {
+      "node": "decision_agent",
+      "message": "Details complete; existing technician slot confirmed."
+    }
+  ],
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "text": "1"
+    },
+    {
+      "role": "agent",
+      "text": "Please share the appliance problem, address landmark and preferred time slot (9 AM, 11 AM, 2 PM, 4 PM)."
+    },
+    {
+      "role": "customer",
+      "text": "Dishwasher not working; landmark: Green Park; slot 4 PM"
+    },
+    {
+      "role": "agent",
+      "text": "Your visit is confirmed."
+    }
+  ],
+  "outcome": "confirmed",
+  "reason": "Details complete; existing technician slot confirmed.",
+  "human_handoff": false,
+  "assigned_waiting": null,
+  "selected_slot": "16:00",
+  "technician": "T01",
+  "visit_id": "B10",
+  "received_at": "2026-12-29T15:08:19.911082+00:00",
+  "mode": "offline",
+  "audit_delivery": "local audit outbox (MongoDB not configured)"
+}

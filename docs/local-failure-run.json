@@ -1,0 +1,8 @@
+{
+  "label": "Intentional fault-injection (local evidence, not a LangSmith trace)",
+  "exception": "RuntimeError",
+  "message": "Intentional waitlist database failure",
+  "visit_id": "B01",
+  "schedule_unchanged": true,
+  "call_count_unchanged": true
+}

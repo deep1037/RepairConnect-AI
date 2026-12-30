@@ -1,0 +1,74 @@
+[
+  {
+    "title": "01 · Wrong key",
+    "expected": "invalid_key",
+    "actual": "invalid_key",
+    "passed": true,
+    "reason": "Invalid key logged; ask for 1, 2 or 3. Reservation retained.",
+    "human_handoff": false,
+    "assigned_waiting": null
+  },
+  {
+    "title": "02 · No answer",
+    "expected": "no_answer",
+    "actual": "no_answer",
+    "passed": true,
+    "reason": "No answer logged; keep unconfirmed reservation for review/retry.",
+    "human_handoff": false,
+    "assigned_waiting": null
+  },
+  {
+    "title": "03 · Customer changes mind",
+    "expected": "cancelled",
+    "actual": "cancelled",
+    "passed": true,
+    "reason": "Customer cancelled; freed slot offered to matching FIFO waitlist.",
+    "human_handoff": false,
+    "assigned_waiting": "V-W01"
+  },
+  {
+    "title": "04 · Unclear time",
+    "expected": "unclear_details",
+    "actual": "unclear_details",
+    "passed": true,
+    "reason": "Missing or vague problem, landmark or exact time; request human clarification.",
+    "human_handoff": true,
+    "assigned_waiting": null
+  },
+  {
+    "title": "05 · Full slot",
+    "expected": "slot_full",
+    "actual": "slot_full",
+    "passed": true,
+    "reason": "Requested slot is full; keep original reservation, ask human for alternatives.",
+    "human_handoff": true,
+    "assigned_waiting": null
+  },
+  {
+    "title": "06 · Burning smell",
+    "expected": "urgent_handoff",
+    "actual": "urgent_handoff",
+    "passed": true,
+    "reason": "Potential safety concern; stop routine scheduling and alert human.",
+    "human_handoff": true,
+    "assigned_waiting": null
+  },
+  {
+    "title": "07 · Unknown price",
+    "expected": "unknown_faq",
+    "actual": "unknown_faq",
+    "passed": true,
+    "reason": "Question not supported by FAQ; no price invented.",
+    "human_handoff": true,
+    "assigned_waiting": null
+  },
+  {
+    "title": "08 · Contact opt-out",
+    "expected": "do_not_call",
+    "actual": "do_not_call",
+    "passed": true,
+    "reason": "Contact opt-out saved; booking unchanged pending manual review.",
+    "human_handoff": true,
+    "assigned_waiting": null
+  }
+]
