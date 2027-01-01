@@ -1,14 +1,20 @@
-# RepairConnect AI 2.0
+# 🎙️ RepairConnect AI 2.0
 
-**Production-Grade Multi-Agent Voice AI & Deterministic Technician Scheduling Platform**
+**Bilingual Multi-Agent Voice AI Simulator & Transactional Technician Scheduling Platform**
 
-Built for the **Shramii AI/ML Intern Assignment (Voice AI Agent)** and engineered as a complete, offline-ready, recruiter-grade Agentic AI platform.
+Built for the **Shramii AI/ML Intern Assignment (Voice AI Agent)** and engineered as a local, offline-ready agentic AI portfolio project.
 
-> **100% Functional Offline Demo Mode:** Runs out-of-the-box with zero paid API keys using a deterministic Hindi/English/Hinglish LangChain adapter, Hybrid RAG (`BM25 + TF-IDF Cosine + RRF`), real PostgreSQL 16, and real MongoDB 7. Optionally switch to OpenAI/Groq + LangSmith Cloud via `.env`.
+> **Offline demo mode (no paid AI API keys):** Runs out-of-the-box with zero paid API keys using a deterministic Hindi/English/Hinglish LangChain adapter, Hybrid RAG (`BM25 + TF-IDF Cosine + RRF`), real PostgreSQL 16, and real MongoDB 7. Optionally switch to OpenAI/Groq + LangSmith Cloud via `.env`.
 
 ---
 
-## Highlights & Capabilities
+[![CI](https://github.com/deep1037/RepairConnect-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/deep1037/RepairConnect-AI/actions) · [🧪 Verified test report](docs/TEST_REPORT.md) · [🎬 Demo video](docs/demo/repairconnect_ai_3min_demo.mp4) · [📚 Architecture](docs/ARCHITECTURE.md)
+
+> **Scope:** This is a local appointment-scheduling and voice-call simulation. It is not a production telephone service or a claim of production readiness. Browser speech recognition availability depends on the browser; text/DTMF fallback remains available. The committed trace sample is local, not evidence of a LangSmith Cloud run.
+
+![RepairConnect AI local voice simulator](docs/screenshots/voice_simulator_dark.png)
+
+## ✨ Highlights & Capabilities
 
 - **8-Agent LangGraph `StateGraph`** with explicit state, conditional routing, retry handling, `MemorySaver` checkpointing, and human-in-the-loop escalation:
   1. `customer_calling_agent` — IVR prompt (`"Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."`), DTMF validation, DND opt-out gate.
@@ -21,12 +27,12 @@ Built for the **Shramii AI/ML Intern Assignment (Voice AI Agent)** and engineere
   8. `conversation_summary_agent` — Operational summary, TTS reply, PostgreSQL `call_responses`, MongoDB `call_transcripts` & `agent_decision_logs`, and LangSmith/local tracing.
 - **Interactive Voice AI Call Simulator**: Web Speech API Speech-to-Text, `SpeechSynthesis` TTS (`en-IN` / `hi-IN`), audio-responsive waveform, DTMF keypad (`1`, `2`, `3`, `7`, `No Answer`), text fallback, and one-click presets for all **8 mandatory Shramii cases**.
 - **12-Page Enterprise React Dashboard**: Operations Overview, Voice AI Simulator, Interactive Agent Workflow Monitor (SVG LangGraph replay), Appointment Calendar, Technicians, Customers & DND, Smart Waitlist, Human Review Queue, Knowledge Base, AI Evaluation Lab, Audit & MongoDB Inspector, and Health & Settings (light & dark themes).
-- **Zero Double-Booking Guarantee**: Enforced at the PostgreSQL engine level with partial unique index `uq_active_technician_slot` + row-level locking, verified by a 6-thread concurrency race test (`1` winner, `5` clean conflicts).
+- **Transactional Booking Conflict Protection**: Enforced at the PostgreSQL engine level with partial unique index `uq_active_technician_slot` + row-level locking, verified by a 6-thread concurrency race test (`1` winner, `5` clean conflicts).
 - **Security & Reliability**: JWT auth (`HS256`), `bcrypt` password hashing, HMAC-SHA256 webhook signature verification, `Idempotency-Key` replay protection, transactional outbox, sliding-window rate limiting, correlation IDs, structured JSON logging, and security headers.
 
 ---
 
-## Shramii Assignment Scenario (Seeded Automatically)
+## 📋 Shramii Assignment Scenario (Seeded Automatically)
 
 - **10 repair visits booked for tomorrow** (`VIS-1001` – `VIS-1010`)
 - **3 skilled technicians** (`TECH-01` Rajesh Kumar, `TECH-02` Imran Sheikh, `TECH-03` Suresh Nair)
@@ -48,7 +54,7 @@ Built for the **Shramii AI/ML Intern Assignment (Voice AI Agent)** and engineere
 
 ---
 
-## Why PostgreSQL vs. MongoDB?
+## 🗄️ Why PostgreSQL vs. MongoDB?
 
 - **PostgreSQL 16 (System of Record):** Customers, DND flags, technicians, visits, waiting list, call responses, final schedule, human review queue, outbox events, idempotency keys, and audit logs. Chosen for ACID transactions, foreign keys, row locking, and the partial unique index `uq_active_technician_slot` preventing double-booking.
 - **MongoDB 7 (AI Document Store):** Call transcripts, extracted JSON, step-level LangGraph decision logs, custom RAG documents, and evaluation runs. Chosen for nested, variable-length, rapidly evolving AI payloads and fast queries like `db.call_transcripts.find({ "routed_to_human": true })`.
@@ -74,7 +80,7 @@ db.call_transcripts.find({ "routed_to_human": true }).sort({ "updated_at": -1 })
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Windows (PowerShell / CMD)
 ```powershell
@@ -87,6 +93,8 @@ Copy-Item .env.example .env
 
 ### Linux / macOS
 ```bash
+git clone https://github.com/deep1037/RepairConnect-AI.git
+cd RepairConnect-AI
 cp .env.example .env
 ./scripts/start_dev.sh
 ```
@@ -103,13 +111,15 @@ docker compose --profile full up --build -d
 
 ---
 
-## Testing & Verification
+## 🧪 Testing & Verification
+
+The [GitHub Actions run](https://github.com/deep1037/RepairConnect-AI/actions/runs/52727619620) and [dated test report](docs/TEST_REPORT.md) document the verified backend and frontend checks. The six-contender booking-conflict scenario produced one winner and five clean conflicts.
 
 ```bash
 # Backend (16/16 passing against live PostgreSQL 16 & MongoDB 7)
 cd backend && PYTHONPATH=. pytest -v
 
-# Frontend (2/2 Vitest passing + TypeScript & Vite production build)
+# Frontend (from repository root, in a separate shell)
 cd frontend && npm test && npm run build
 
 # Print required PostgreSQL & MongoDB verification queries
@@ -118,7 +128,7 @@ python scripts/verify_dbs.py
 
 ---
 
-## Documentation Index
+## 📚 Documentation Index
 - [One-Page Integration Design](docs/INTEGRATION_DESIGN.md)
 - [System Architecture, ER & LangGraph Diagrams](docs/ARCHITECTURE.md)
 - [API Reference](docs/API_REFERENCE.md)
@@ -132,6 +142,6 @@ python scripts/verify_dbs.py
 
 ---
 
-## Resume-Ready Project Summary
+## 💼 Portfolio Project Summary
 > **RepairConnect AI 2.0 — Multi-Agent Voice AI & Scheduling Platform** (`Python, FastAPI, LangGraph, LangChain, React, TypeScript, Tailwind CSS, PostgreSQL, MongoDB, Docker, GitHub Actions`)  
-> Architected an 8-agent LangGraph orchestration pipeline with bilingual (English/Hindi/Hinglish) structured extraction, hybrid BM25 + TF-IDF RRF RAG with anti-hallucination price refusal, and deterministic PostgreSQL scheduling backed by row-level locks and partial unique indexes eliminating concurrent double-booking. Delivered a 12-page React control tower with Voice AI simulation (STT/TTS), live trace replay, HMAC-SHA256 webhooks, idempotency, transactional outbox, 14 validated JSONL examples, and 16/16 automated integration/concurrency tests.
+> Architected an 8-agent LangGraph orchestration pipeline with bilingual (English/Hindi/Hinglish) structured extraction, hybrid BM25 + TF-IDF RRF RAG with anti-hallucination price refusal, and deterministic PostgreSQL scheduling backed by row-level locks and partial unique indexes preventing conflicting active bookings in the documented concurrent test. Delivered a 12-page React control tower with Voice AI simulation (STT/TTS), live trace replay, HMAC-SHA256 webhooks, idempotency, transactional outbox, 14 validated JSONL examples, and 16/16 automated integration/concurrency tests.
